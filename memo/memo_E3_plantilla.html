@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Memo E3</title>
+<style>
+@page { size: A4; margin: 12mm 13mm; }
+body { font: 9.6pt/1.36 "Helvetica Neue", Arial, sans-serif; color: #15202b; margin: 0; }
+h1 { font-size: 13.5pt; margin: 0 0 2px; }
+.sub { color: #555; font-size: 8.4pt; margin-bottom: 7px; }
+h2 { font-size: 10.4pt; margin: 8px 0 3px; color: #0f4c63; }
+p { margin: 3px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 3px 0 4px; }
+th, td { border-bottom: 1px solid #d3dbe0; padding: 2px 5px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { background: #eef3f6; font-weight: 600; }
+.dec { background: #f1f7f3; border-left: 3px solid #2e7d4f; padding: 4px 8px; margin: 4px 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nota { font-size: 7.8pt; color: #555; }
+</style></head><body>
+<h1>Memo al comité de inversiones: riesgo, cobertura y habilidad de la cartera</h1>
+<div class="sub">Felipe Urrutia Acevedo · RUT {{RUT}} · FIN443 Examen E3, Parte B · Cartera de {{EMISORES_CARTERA|n0}} emisores (retorno total en USD), {{INICIO_D4}} a {{FIN_PANEL}} ({{N_DIAS|n0}} días). Todas las cifras salen de <b>herramienta_E3.R</b> (trazadas en trazabilidad_memo_E3.csv).</div>
+
+<h2>1. ¿Cuánto podemos perder en un día y con qué modelo de VaR?</h2>
+<p>En el {{ALFA_VAR|pct1}} de los días la cartera no pierde más de <b>{{VAR_HIST|pct2}}</b> en un día (VaR histórico). En el peor {{COLA_VAR|pct1}} de los días la pérdida promedio es <b>{{ES_HIST|pct2}}</b> (ES histórico), más que el {{ES_NORMAL|pct2}} que supone la normal: la cola es más gruesa que la normal, y el backtest del ES lo confirma (Z2 = {{ES_BT_Z2|n2}} &gt; 0).</p>
+<table><tr><th>Backtest ({{BT_N_OBS|n0}} días; ventana móvil)</th><th>Incumpl.</th><th>Esperados</th><th>Tasa</th><th>p Kupiec</th><th>p independencia</th><th>p CC</th></tr>
+<tr><td><b>Histórico</b></td><td>{{BT_historico_incumplimientos|n0}}</td><td>{{BT_historico_esperados|n1}}</td><td>{{BT_historico_tasa|pct2}}</td><td>{{BT_historico_p_kupiec|n2}}</td><td>{{BT_historico_p_ind|n2}}</td><td>{{BT_historico_p_cc|n2}}</td></tr>
+<tr><td>Normal</td><td>{{BT_normal_incumplimientos|n0}}</td><td>{{BT_normal_esperados|n1}}</td><td>{{BT_normal_tasa|pct2}}</td><td>{{BT_normal_p_kupiec|n2}}</td><td>{{BT_normal_p_ind|n2}}</td><td>{{BT_normal_p_cc|n2}}</td></tr>
+<tr><td>RiskMetrics</td><td>{{BT_riskmetrics_incumplimientos|n0}}</td><td>{{BT_riskmetrics_esperados|n1}}</td><td>{{BT_riskmetrics_tasa|pct2}}</td><td>{{BT_riskmetrics_p_kupiec|n2}}</td><td>{{BT_riskmetrics_p_ind|n2}}</td><td>{{BT_riskmetrics_p_cc|n2}}</td></tr>
+<tr><td>GARCH(1,1)</td><td>{{BT_garch_incumplimientos|n0}}</td><td>{{BT_garch_esperados|n1}}</td><td>{{BT_garch_tasa|pct2}}</td><td>{{BT_garch_p_kupiec|n2}}</td><td>{{BT_garch_p_ind|n2}}</td><td>{{BT_garch_p_cc|n2}}</td></tr>
+<tr><td>FHS ({{BT_fhs_dias|n0}} días)</td><td>{{BT_fhs_incumplimientos|n0}}</td><td>{{BT_fhs_esperados|n1}}</td><td>{{BT_fhs_tasa|pct2}}</td><td>{{BT_fhs_p_kupiec|n2}}</td><td>{{BT_fhs_p_ind|n2}}</td><td>{{BT_fhs_p_cc|n2}}</td></tr></table>
+<div class="dec"><b>Recomiendo el VaR histórico</b> para el límite diario, con seguimiento del ES. Ningún modelo se rechaza al 5%, así que el backtest no los separa por cobertura; elijo el histórico porque es el que mejor pasa la independencia (p = {{BT_historico_p_ind|n2}}: los incumplimientos no llegan en racha) y porque usa la cola real. La normal tiene el p de Kupiec más alto, pero subestima la pérdida de los días malos (ES {{ES_NORMAL|pct2}} vs {{ES_HIST|pct2}}).</div>
+
+<div class="cols"><div>
+<h2>2. ¿Cubrimos? Y el riesgo de tasas</h2>
+<p><b>Put al {{K_PUT|pct0}} a {{T_MESES|n0}} meses: cuesta {{PUT_PCT_S0|pct2}}</b> del valor ({{BS_PUT|n2}} por cada 100; binomial {{BIN_PUT|n2}}, Monte Carlo {{MC_PUT|n2}}) y deja la pérdida máxima en <b>{{PERDIDA_MAX_CUBIERTA|pct2}}</b>. Sin cobertura, en el peor 1% de los escenarios la cartera cae <b>{{PERDIDA_SIN_CUBRIR_1PCT|pct1}}</b> en {{T_MESES|n0}} meses. El collar de costo cero vende la call en {{COLLAR_K_CALL|n2}}: renuncia a toda ganancia sobre +{{COLLAR_ALZA_MAX|pct1}}.</p>
+<div class="dec"><b>Compraría la put.</b> Es un seguro barato frente a la cola que cubre. Descarto el collar: esta cartera rindió {{RET_ACUM|pct0}} en la muestra y limitarla a +{{COLLAR_ALZA_MAX|pct1}} en {{T_MESES|n0}} meses es un costo de oportunidad alto. Uso la σ GARCH del horizonte ({{SIGMA_GARCH_T|pct1}}); con la σ histórica la put costaría {{BS_PUT_SIGMA_HIST|n2}}.</div>
+<p><b>Bonos</b> ({{N_BONOS_VIGENTES|n0}} vigentes, USD {{VALOR_BONOS|mm}} MM): duración modificada <b>{{DURACION_MOD|n2}}</b>, convexidad {{CONVEXIDAD|n1}}. <b>Si las tasas suben 100 pb, pierden {{CAMBIO_SHOCK_REAL|abspct2}}</b> (USD {{PERDIDA_SHOCK_MM|absmm}} MM); la duración sola predice {{CAMBIO_SHOCK_DURACION|abspct2}}: la convexidad amortigua la caída. DV01: USD {{DV01_USD|n0}} por punto base.</p>
+</div><div>
+<h2>3. ¿Habilidad o suerte? ¿Qué volatilidad pronostica mejor?</h2>
+<table><tr><th>{{INICIO_D6}} a {{FIN_ESTIMACION}} ({{N_IS|n0}} días)</th><th>Estimación</th><th>t clásico</th><th>t Newey–West</th></tr>
+<tr><td>Exceso sobre T-bill</td><td>{{EXCESO_ANUAL|pct1}} anual</td><td>{{T_CLASICO|n2}}</td><td>{{T_NW|n2}}</td></tr>
+<tr><td>Alfa vs mercado</td><td>{{ALFA_ANUAL|pct2}} anual</td><td>{{T_ALFA_CLASICO|n2}}</td><td>{{T_ALFA_NW|n2}}</td></tr>
+<tr><td>Beta</td><td>{{BETA|n2}}</td><td>—</td><td>{{T_BETA_NW|n1}}</td></tr></table>
+<div class="dec"><b>Suerte del mercado, no habilidad.</b> El exceso es significativo, pero se explica por la beta {{BETA|n2}}: el alfa no es distinto de cero (t NW {{T_ALFA_NW|n2}} &lt; 1,96).</div>
+<table><tr><th>Fuera de muestra ({{N_OOS|n0}} días)</th><th>QLIKE (menor es mejor)</th></tr>
+<tr><td><b>Histórica</b></td><td>{{QLIKE_HIST|n3}}</td></tr><tr><td>GARCH estimado (α {{GARCH_ALFA|n2}}, β {{GARCH_BETA|n2}})</td><td>{{QLIKE_GARCH|n3}}</td></tr><tr><td>RiskMetrics</td><td>{{QLIKE_EWMA|n3}}</td></tr></table>
+<div class="dec"><b>Pronostica mejor la varianza histórica.</b> El GARCH cae en el borde de la grilla (persistencia {{GARCH_PERSISTENCIA|n2}}): la volatilidad casi no se agrupa, y RiskMetrics, que la supone persistente, es el peor.</div>
+</div></div>
+
+<h2>4. Limitación de la herramienta</h2>
+<p>Valida con una sola historia y con parámetros dados: λ y los GARCH del D4 y D5 no se estiman, y el GARCH estimado cae en el borde de su grilla (α = {{GARCH_ALFA|n2}}, β = {{GARCH_BETA|n2}}), así que la grilla, no los datos, fija su persistencia. Además el VaR GARCH fuera de muestra es demasiado conservador ({{INCUMPL_GARCH_OOS|n0}} incumplimientos en {{N_OOS|n0}} días, cuando se esperaban {{ESPERADOS_GARCH_OOS|n1}}; p Kupiec {{KUPIEC_PVALOR_GARCH_OOS|n3}}). Antes de usarla en producción probaría ventanas móviles y una grilla más amplia.</p>
+<p class="nota">Verificación: las 20 métricas del D4 y D5 coinciden con las pautas oficiales (diferencia relativa &lt; 1e-14) con 4 RUT distintos; las del D6, con mi desafio6.R y Newey–West con sandwich (prewhite = FALSE). Detalle en el LEEME.md del repositorio.</p>
+</body></html>

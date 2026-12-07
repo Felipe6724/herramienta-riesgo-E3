@@ -1,0 +1,13 @@
+# Datos del curso: no se suben
+*.csv
+!verificar/*.csv
+base_E3/
+salida*/
+# Material del curso
+pauta_*
+probar_mi_E3*
+# Generados
+memo/memo_E3.html
+memo/trazabilidad_memo_E3.csv
+.DS_Store
+.Rhistory
