@@ -6,8 +6,8 @@ Herramienta de IA: Claude (Anthropic), en Claude Code, con acceso a mi carpeta d
 
 ## 1. Unir las piezas en una herramienta
 
-**Prompt (resumen):**
-> "Ahora sí que queda lo último." Luego le entregué el enunciado de la Parte B, la base, `metricas_E3.csv`, `probar_mi_E3.R` y las pautas comentadas del D4 y D5. Le pedí que juntara mis códigos del D4, D5 y D6 en una herramienta que funcione con un solo comando.
+**Prompt:**
+> Unir el D4, D5 y D6 en una herramienta de un solo comando.
 
 **Qué propuso:** un solo script en R (`herramienta_E3.R`) que:
 - lee las bases una sola vez;
@@ -24,8 +24,8 @@ Herramienta de IA: Claude (Anthropic), en Claude Code, con acceso a mi carpeta d
 
 ## 2. Las cifras del D4 y del D5 frente a las pautas oficiales
 
-**Prompt (resumen):**
-> Le dejé las pautas comentadas del D4 y D5 y le pedí comparar mis cifras con las oficiales.
+**Prompt:**
+> Verificar el D4 y el D5 contra las pautas oficiales.
 
 **Qué verifiqué:** con `verificar/comparar_con_pautas.R`, las 20 métricas del D4 y D5 coinciden con las pautas en 4 RUT distintos. La diferencia relativa es menor que 1e-14; la tolerancia del profesor es 1e-4.
 
@@ -36,8 +36,8 @@ Herramienta de IA: Claude (Anthropic), en Claude Code, con acceso a mi carpeta d
 
 ## 3. El D6 (no hay pauta publicada)
 
-**Prompt (resumen):**
-> "La del D6 no está": le pedí verificar el D6 de otra forma.
+**Prompt:**
+> Verificar el D6, que no tiene pauta.
 
 **Qué verifiqué:**
 1. Las 25 métricas del D6 son idénticas a las de mi `desafio6.R` entregado, corrido sobre la misma cartera.
@@ -49,8 +49,8 @@ Herramienta de IA: Claude (Anthropic), en Claude Code, con acceso a mi carpeta d
 
 ## 4. El memo
 
-**Prompt (resumen):**
-> Que todas las cifras del memo salgan de la herramienta (trazabilidad), en una página.
+**Prompt:**
+> Memo con trazabilidad.
 
 **Qué propuso:** una plantilla HTML con marcadores `{{METRICA|formato}}` y un script (`memo/armar_memo_E3.py`) que los reemplaza con los CSV de la salida y deja la lista en `trazabilidad_memo_E3.csv`.
 
@@ -69,8 +69,8 @@ Herramienta de IA: Claude (Anthropic), en Claude Code, con acceso a mi carpeta d
 
 ## 5. Repositorio y LEEME
 
-**Prompt (resumen):**
-> Armar el repositorio con el LEEME que pide el enunciado, sin subir datos del curso.
+**Prompt:**
+> Repositorio y LEEME.
 
 **Qué verifiqué:**
 - El `.gitignore` excluye todos los CSV, la base y las pautas.
